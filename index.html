@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio Board - Personal Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span> FOLIO BOARD</div>
+      <div class="topbar-actions">
+        <div class="clock" id="clock">--:--:--</div>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="greeting" id="greeting">Hello there</div>
+      <div class="date" id="date">Today</div>
+    </section>
+
+    <main class="grid">
+      <section class="card" id="linksCard">
+        <div class="card-head">
+          <h2>Quick Links</h2>
+          <button class="small-btn" id="addLinkBtn">+ Add</button>
+        </div>
+        <div class="links" id="links"></div>
+        <form class="inline-form hidden" id="linkForm">
+          <input id="linkName" placeholder="Name" required>
+          <input id="linkUrl" placeholder="https://..." type="url" required>
+          <button type="submit">Save</button>
+          <button type="button" class="ghost" id="cancelLink">Cancel</button>
+        </form>
+      </section>
+
+      <section class="card" id="todoCard">
+        <div class="card-head">
+          <h2>Tasks</h2>
+          <span class="counter" id="todoCounter">0 left</span>
+        </div>
+        <form class="todo-form" id="todoForm">
+          <input id="todoInput" placeholder="Add a task and press Enter" autocomplete="off">
+          <button type="submit">+</button>
+        </form>
+        <ul class="todos" id="todos"></ul>
+      </section>
+
+      <section class="card" id="noteCard">
+        <div class="card-head">
+          <h2>Scratchpad</h2>
+          <span class="counter" id="noteStatus">Saved locally</span>
+        </div>
+        <textarea id="note" placeholder="Jot something down..."></textarea>
+      </section>
+
+      <section class="card" id="statsCard">
+        <div class="card-head"><h2>At a glance</h2></div>
+        <div class="stats">
+          <div class="stat"><span class="stat-value" id="statTasks">0</span><span class="stat-label">Open tasks</span></div>
+          <div class="stat"><span class="stat-value" id="statLinks">0</span><span class="stat-label">Quick links</span></div>
+          <div class="stat"><span class="stat-value" id="statChars">0</span><span class="stat-label">Note characters</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Built with plain HTML, CSS and JavaScript. Data stays in your browser.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
